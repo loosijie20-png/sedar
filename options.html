@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sedar — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-container">
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2" class="icon-ring" />
+            <circle cx="14" cy="14" r="4" fill="currentColor" class="icon-core" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Sedar</h1>
+          <p class="brand-subtitle">Calm digital wellbeing · Self-awareness, not lockouts</p>
+        </div>
+      </div>
+      <div id="save-indicator" class="save-indicator" aria-live="polite">Saved</div>
+    </header>
+
+    <main class="main-content">
+      <!-- Section: Tracked Sites -->
+      <section class="card" aria-labelledby="sites-heading">
+        <div class="card-header">
+          <h2 id="sites-heading" class="card-title">Tracked Sites</h2>
+          <p class="card-description">
+            Choose which sites prompt an intent card when you open them.
+          </p>
+        </div>
+        <div class="card-body">
+          <div class="sites-grid" id="sites-container" role="group" aria-label="Tracked sites toggles">
+            <!-- Dynamic site toggle list -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Why statement -->
+      <section class="card" aria-labelledby="why-heading">
+        <div class="card-header">
+          <h2 id="why-heading" class="card-title">Your Reason ("Why")</h2>
+          <p class="card-description">
+            When you stay past twice your planned time, Sedar shows your own words in large text to help you pause.
+          </p>
+        </div>
+        <div class="card-body">
+          <label for="why-text" class="field-label">Why do you want to be mindful with your time?</label>
+          <textarea
+            id="why-text"
+            class="textarea-field"
+            rows="3"
+            placeholder="e.g. I want to sleep before midnight and finish my semester project with clear focus."
+          ></textarea>
+          <p class="field-hint">Your words stay strictly on this device.</p>
+        </div>
+      </section>
+
+      <!-- Section: Display & Experience -->
+      <section class="card" aria-labelledby="display-heading">
+        <div class="card-header">
+          <h2 id="display-heading" class="card-title">Display & Speed</h2>
+          <p class="card-description">
+            Customize readability and testing speed.
+          </p>
+        </div>
+        <div class="card-body">
+          <div class="setting-row">
+            <div class="setting-text">
+              <label for="large-text-toggle" class="setting-title">Large text mode</label>
+              <p class="setting-desc">Increases timer pill text from 14 px to 18 px for higher visibility.</p>
+            </div>
+            <div class="switch-wrapper">
+              <input type="checkbox" id="large-text-toggle" class="switch-input">
+              <label for="large-text-toggle" class="switch-slider" aria-hidden="true"></label>
+            </div>
+          </div>
+
+          <div class="setting-row divider-top">
+            <div class="setting-text">
+              <label for="demo-speed" class="setting-title">Timer speed</label>
+              <p class="setting-desc">Normal counts real seconds. Demo speed makes 1 second count as 1 minute for fast evaluation.</p>
+            </div>
+            <div class="select-wrapper">
+              <select id="demo-speed" class="select-input">
+                <option value="1">1× (Normal: 1s = 1s)</option>
+                <option value="60">60× (Demo: 1s = 1 min)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Demo & Data Management -->
+      <section class="card" aria-labelledby="data-heading">
+        <div class="card-header">
+          <h2 id="data-heading" class="card-title">Data & Testing</h2>
+          <p class="card-description">
+            Seed realistic sessions to test reports or clear all stored sessions.
+          </p>
+        </div>
+        <div class="card-body">
+          <div class="data-actions">
+            <button type="button" id="seed-btn" class="btn btn-secondary">
+              Seed demo data
+            </button>
+            <button type="button" id="clear-btn" class="btn btn-outline">
+              Clear session data
+            </button>
+          </div>
+          <div id="data-status" class="data-status-banner" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Privacy Guarantee Note -->
+      <footer class="privacy-note" role="note">
+        <div class="privacy-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L3 5V9.5C3 13.8 6 17.6 10 18.5C14 17.6 17 13.8 17 9.5V5L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M7.5 10L9.2 11.7L12.5 8.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>
+          <strong>Privacy guarantee:</strong> Sedar reads only the website domain name (<code>location.hostname</code>).
+          It never reads page titles, URLs, content, or browsing history. Zero network requests, zero analytics, no external tracking.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
